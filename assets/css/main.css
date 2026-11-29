@@ -297,3 +297,59 @@ body:has(.analytics-consent:not([hidden])) { padding-bottom: 10rem; }
     margin: 2.5rem 0 1.5rem;
 }
 .post-body strong { color: var(--text); }
+
+.post .article-image {
+    width: 100%;
+    margin: 1.5rem auto;
+    max-width: 38rem;
+}
+
+.post .article-image--screen {
+    max-width: 17rem;
+}
+
+.post .article-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 1px solid var(--border, var(--line, #ddd));
+    border-radius: 0.875rem;
+}
+
+.post .article-image figcaption {
+    margin: 0.6rem 0 0;
+    color: var(--text-body, var(--muted, #555));
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: left;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.post .article-with-image {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+    align-items: start;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.post .article-with-image .article-image,
+.post .article-with-image > div > :first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    .post .post-title,
+    .post .post-header h1 {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+    }
+
+    .post .article-with-image {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+    }
+}

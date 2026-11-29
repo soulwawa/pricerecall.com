@@ -1,0 +1,7 @@
+<figure class="article-image{% if include.kind == 'screen' %} article-image--screen{% endif %}">
+  <img src="{{ include.src | relative_url | escape }}"
+       alt="{{ include.alt | escape }}"
+       width="{{ include.width | escape }}" height="{{ include.height | escape }}"
+       loading="{% if include.lead == true %}eager{% else %}lazy{% endif %}" decoding="async">
+  {% if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>
