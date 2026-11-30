@@ -9,8 +9,6 @@ description: 마트 진열대 앞에서 늘 같은 질문을 한다. 얼마였�
 
 분명 지난번엔 더 쌌던 것 같은데, 확신이 없다. 한 통에 천 원이 더 비싸 보이지만 용량이 다르고, 결제일 카드 할인이 얼마였는지 기억나지 않고, 적립 포인트는 또 따로 빠진다. 결국 그냥 산다.
 
-{% include article-image.html src="/assets/images/articles/price-first-record.webp" alt="구매 영수증 옆에 작은 파란 공책과 연필이 놓인 장면" width=960 height=640 caption="장을 보고 돌아와 가격을 다시 떠올리는 순간을 표현한 이미지입니다." lead=true %}
-
 ## 영수증은 거짓말한다
 
 영수증에 찍힌 숫자는 실제로 낸 돈이 아니다. 적립으로 돌려받은 만큼, 카드 할인으로 빠진 만큼, 가격은 매번 다르게 계산되어야 한다. 머릿속에서 그걸 해내려면 매 구매마다 너무 많은 변수가 있다.
@@ -20,6 +18,10 @@ description: 마트 진열대 앞에서 늘 같은 질문을 한다. 얼마였�
 ## 기억보다 기록
 
 「얼마였지?」는 그 모호함을 줄이려는 앱이다. 영수증을 그대로 옮겨 적으면 적립과 할인을 뺀 실제 단가가 자동으로 잡힌다. 다음에 같은 상품을 앞에 두었을 때, 지난 구매가 얼마였는지 그냥 보면 된다.
+
+{% include article-image.html src="/assets/images/articles/price-first-record.webp" alt="샘플 기저귀의 상품 금액, 포인트와 카드 할인으로 실단가를 계산한 가격 기록 화면" width=840 height=1309 caption="1.0 화면. 가상 구매의 금액과 혜택을 입력하면 한 장당 실단가가 계산됩니다." kind="screen" %}
+
+{% include article-image.html src="/assets/images/articles/price-v100.webp" alt="샘플 기저귀의 첫 구매가 구매처와 450원/매로 표시된 가격 히스토리" width=840 height=886 caption="1.0 화면. 방금 저장한 첫 구매는 가격 히스토리에서 구매처와 실단가로 확인할 수 있습니다." kind="screen" %}
 
 기능은 그게 거의 전부다. 화려한 차트도, 가족 공유도, 자동 동기화도 없다. 한 사람이 자기 장보기를 정확하게 기억하기 위한 도구다.
 
