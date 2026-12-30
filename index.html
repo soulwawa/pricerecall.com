@@ -1,17 +1,45 @@
 ---
 layout: home
+body_class: body-home
 title: 생필품 가격 기록·단가 비교
 description: 기저귀·분유·생수, 지난번 어디서 얼마에 샀는지 기록하세요. 내 구매 기록의 최근가·최저가와 구매처별 단가를 비교하고, 묶음 수량도 편하게 입력할 수 있어요. iPhone에 앱 설치 후 가입 없이 샘플로 먼저 둘러보세요.
 ---
-<section class="page page-content" aria-label="얼마였지? 사용 안내">
-    <h2>내 기록에서, 지난 가격을 비교해요</h2>
-    <p>기저귀·분유·생수처럼 자주 사는 상품의 구매처와 가격을 남겨보세요. 배송비와 입력한 현금성 적립 포인트·결제일 카드 할인을 반영한 실단가로 비교할 수 있어요. 인터넷 전체의 최저가가 아니라, 내가 기록한 구매 가격을 기준으로 합니다.</p>
+<section class="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">내 기록으로 가격 비교하기</h2>
+    <fieldset class="preview">
+        <legend>샘플 앱 화면 선택</legend>
+        <input type="radio" id="stores" name="example" aria-describedby="stores-description" checked>
+        <label for="stores">구매처 비교</label>
+        <input type="radio" id="bundles" name="example" aria-describedby="bundles-description">
+        <label for="bundles">묶음 수량</label>
+        <input type="radio" id="rewards" name="example" aria-describedby="rewards-description">
+        <label for="rewards">적립과 할인</label>
 
-    <h2>네 묶음이든 여섯 묶음이든</h2>
-    <p>한 묶음에 33매인 상품을 네 묶음 샀다면 132매, 여섯 묶음이면 198매. 묶음당 수량과 구매 묶음 수로 총수량을 계산해요. 특별 구성은 총수량을 직접 입력할 수 있고, 지난 기록에는 그때의 구매 수량이 남습니다. 수량은 설명을 위한 예시입니다.</p>
-    <p><a href="{{ '/blog/four-boxes-or-six/' | relative_url }}">묶음 수량 기록에 관한 이야기</a></p>
-
-    <h2>먼저 둘러보고, 내 기록을 시작하세요</h2>
-    <p>앱 설치 후 가입 없이 샘플 데이터로 상품 목록과 가격 비교를 살펴보세요. 샘플에서 입력한 내용은 앱 종료 시 사라집니다. 내 구매 기록을 저장하고 동기화하려면 이메일 인증으로 시작할 수 있어요.</p>
-    <p><a href="{{ site.app_store_url }}">App Store에서 받기</a></p>
+        <div class="example stores">
+            <div>
+                <h3>같은 기저귀도<br> <em>구매처마다 다른 가격</em></h3>
+                <p id="stores-description">쿠팡에서 한 장에 416원, 이마트에서 498원. 내가 산 곳 중 어디가 가장 저렴했는지 알 수 있어요.</p>
+            </div>
+            <img src="{{ '/assets/images/articles/price-v101-purchase-stores.webp' | relative_url }}" width="840" height="1165" loading="lazy"
+                 alt="샘플 구매처 비교 화면. 기저귀 한 장당 쿠팡 416원, 이마트 498원, 네이버쇼핑 509원">
+        </div>
+        <div class="example bundles">
+            <div>
+                <h3>묶음 수가 달라도<br> <em>한 장 가격으로</em></h3>
+                <p id="bundles-description">33매씩 6묶음을 53,460원에 샀다면 총 198매, 한 장에 270원이에요. 묶음 수만 입력하면 앱이 계산해 줘요.</p>
+                <a href="{{ '/blog/four-boxes-or-six/' | relative_url }}">네 묶음과 여섯 묶음 비교하기 <span aria-hidden="true">→</span></a>
+            </div>
+            <img src="{{ '/assets/images/articles/price-v110.webp' | relative_url }}" width="840" height="678" loading="lazy"
+                 alt="샘플 구매 수량 입력 화면. 33매 6묶음은 총 198매, 실단가는 한 장에 270원">
+        </div>
+        <div class="example rewards">
+            <div>
+                <h3>적립과 카드 할인까지<br> <em>반영한 실단가</em></h3>
+                <p id="rewards-description">배송비는 더하고, 입력한 현금성 포인트와 결제일 카드 할인은 빼요. 50매에 25,000원을 내고 2,500원을 돌려받으면 한 장에 450원이에요.</p>
+            </div>
+            <img src="{{ '/assets/images/articles/price-first-record.webp' | relative_url }}" width="840" height="1309" loading="lazy"
+                 alt="샘플 가격 기록 화면. 25,000원에서 1,000포인트와 카드 할인 1,500원을 빼면 50매에 22,500원">
+        </div>
+    </fieldset>
+    <p class="example-note">여기 나온 가격은 모두 샘플 기록이에요.</p>
 </section>

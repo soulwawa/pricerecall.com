@@ -1,0 +1,281 @@
+/* The two-column home layout leaves articles at their existing reading width. */
+.body-home {
+    --green: #008361;
+    --ink: #122d28;
+    --muted: #50645f;
+    --max-site: 62rem;
+    background: #fff;
+    color: var(--ink);
+}
+
+.body-home .site-header-inner { flex-wrap: wrap; row-gap: .4rem; }
+.body-home .brand {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--ink);
+    font-size: 1.24rem;
+    font-weight: 800;
+    letter-spacing: -.05em;
+}
+.body-home .brand::before {
+    content: "";
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 23%;
+    background: url("../images/home/app-icon.png") center / cover;
+}
+.body-home .site-nav a { color: var(--muted); font-weight: 500; }
+.body-home .site-nav a:hover { color: var(--green); text-decoration: underline; }
+.body-home main { word-break: keep-all; overflow-wrap: anywhere; }
+.body-home main em { color: var(--green); font-style: normal; }
+.body-home main a:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; }
+
+.hero {
+    max-width: var(--max-site);
+    width: calc(100% - 3rem);
+    margin: 1.75rem auto 4rem;
+    display: grid;
+    grid-template-columns: 46% 54%;
+    align-items: center;
+}
+.hero-copy { padding-left: 1.25rem; }
+.hero h1 {
+    font-size: clamp(2.65rem, 5.25vw, 3.625rem);
+    text-wrap: balance;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -.055em;
+}
+.hero h1 em { position: relative; white-space: nowrap; }
+.hero h1 em::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -3%;
+    top: 98%;
+    height: .2em;
+    border-radius: 50%;
+    border-top: .09em solid #7debc1;
+    transform: rotate(-2deg);
+}
+.hero-copy p {
+    margin: 1.8rem 0 2.1rem;
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    color: var(--muted);
+    letter-spacing: -.025em;
+    line-height: 1.65;
+}
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    max-width: 100%;
+    text-align: center;
+    padding: .85rem 1.6rem;
+    background: #112721;
+    color: #fff;
+    border-radius: var(--radius);
+    font-size: 1.025rem;
+    font-weight: 600;
+    transition: background .15s ease;
+}
+.cta svg { flex: none; width: 1.2rem; height: 1.4rem; fill: currentColor; }
+.cta:hover { background: #00664c; text-decoration: none; }
+.hero-copy small {
+    display: block;
+    margin: .85rem 0 0 .35rem;
+    font-size: .88rem;
+    color: var(--muted);
+}
+
+/* Keep the product screenshot intact. The tag and basket sit outside its main price card. */
+.hero-visual {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    font-size: clamp(12px, 1.6vw, 16px);
+}
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 91%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(155deg, #e6fcf2 10%, #b2f4d8);
+}
+.phone {
+    position: relative;
+    width: 50%;
+    padding: 1.1%;
+    background: #111916;
+    border: 2px solid #49524f;
+    border-radius: 15% / 7.3%;
+    box-shadow: 0 1.6em 2.6em -1.1em #06453945, 0 0 0 2px #cad4d0;
+    overflow: hidden;
+}
+.phone::before {
+    content: "";
+    position: absolute;
+    top: 2.6%;
+    left: 36%;
+    width: 28%;
+    height: 3.3%;
+    border-radius: var(--radius);
+    background: #060807;
+}
+.phone img { width: 100%; height: auto; display: block; border-radius: 13.5% / 6.3%; }
+.basket {
+    position: absolute;
+    width: 32%;
+    left: 0;
+    bottom: 3%;
+    height: auto;
+    filter: drop-shadow(0 .8em .6em #04503d24);
+}
+.price-tag {
+    position: absolute;
+    right: 2%;
+    top: 19%;
+    padding: .86em 1.2em .86em 2.1em;
+    border-radius: 1.2em;
+    color: #4b3500;
+    background: #ffdf81;
+    transform: rotate(9deg);
+    box-shadow: 0 .55em 1.2em -.4em #844b002b;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.4;
+}
+.price-tag::before {
+    content: "";
+    position: absolute;
+    left: .72em;
+    top: calc(50% - .32em);
+    width: .64em;
+    height: .64em;
+    border-radius: 50%;
+    background: #fff9e2;
+    box-shadow: inset 0 1px 2px #ae710a55;
+}
+.price-tag strong { display: block; font-size: 1.75em; line-height: 1.15; }
+
+/* Native radio buttons keep example selection keyboard-accessible without scripts. */
+.examples {
+    padding: 4.5rem 1.5rem 3rem;
+    text-align: center;
+    background: #f3faf7;
+}
+.body-home h2 {
+    font-size: clamp(1.55rem, 3.5vw, 2.15rem);
+    letter-spacing: -.045em;
+    line-height: 1.35;
+}
+.preview { max-width: 50rem; min-width: 0; border: 0; margin: 1.6rem auto 0; }
+.preview legend, .preview input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.preview label {
+    display: inline-block;
+    min-height: 44px;
+    padding: .65rem 1.2rem;
+    border-radius: var(--radius);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: .98rem;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.55;
+}
+.preview label:hover { background: #e2f3ea; }
+.preview input:checked + label { color: #fff; background: var(--green); }
+.preview input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+.example {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    min-height: 30rem;
+    margin-top: 2rem;
+    text-align: left;
+}
+#stores:checked ~ .stores, #bundles:checked ~ .bundles, #rewards:checked ~ .rewards { display: grid; }
+.example h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.35;
+    letter-spacing: -.04em;
+}
+.example p, .try-app p {
+    color: var(--muted);
+    font-size: 1.04rem;
+    letter-spacing: -.018em;
+    margin-top: 1rem;
+}
+.example a { display: inline-block; padding: .8rem 0; color: #006b50; font-weight: 600; }
+.example img {
+    display: block;
+    justify-self: center;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    max-height: 30rem;
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 2rem -.75rem #174f3c1a;
+}
+.example-note { margin-top: 1.5rem; color: var(--muted); font-size: .85rem; }
+.try-app { padding: 5rem 1.5rem 3.5rem; text-align: center; }
+.try-app img { display: block; margin: 0 auto 1.2rem; border-radius: 23%; }
+.try-app p { margin-bottom: 1.6rem; }
+
+@media (max-width: 760px) {
+    .body-home .site-header { padding: 1rem 1.1rem; }
+    .body-home .brand { font-size: 1.075rem; gap: .4rem; }
+    .body-home .brand::before { width: 1.9rem; height: 1.9rem; }
+    .body-home .site-nav { flex-wrap: wrap; gap: .4rem min(1rem, 4vw); }
+    .body-home .site-nav a { font-size: .85rem; }
+    .hero { display: block; margin: 1.5rem auto 2.75rem; width: 100%; text-align: center; }
+    .hero-copy { padding: 0 .75rem; }
+    .hero h1 { font-size: clamp(2.125rem, 10.2vw, 2.8rem); }
+    .hero-copy p { font-size: clamp(.91rem, 4vw, 1.02rem); margin: 1.1rem 0 1.3rem; }
+    .hero-copy small { font-size: .8rem; margin: .55rem 0 0; }
+    .cta { font-size: .95rem; padding: .72rem min(1.35rem, 6vw); }
+    .hero-visual {
+        max-width: 27rem;
+        margin: 1.85rem auto 0;
+        font-size: clamp(10px, 3.1vw, 14px);
+    }
+    .phone { width: 55%; }
+    .basket { width: 29%; }
+    .price-tag { right: 1.8%; top: 10%; padding: .75em .9em .75em 1.9em; }
+    .examples { padding: 3rem .75rem 2.25rem; }
+    .preview { max-width: 25rem; margin-top: 1rem; }
+    .preview label { font-size: clamp(.85rem, 3.8vw, .95rem); padding: .72rem 2.6vw; }
+    .example { grid-template-columns: 1fr; min-height: 0; margin: 1.6rem auto 0; gap: 1.3rem; padding: 0 .6rem; text-align: center; }
+    .example h3 { font-size: clamp(1.18rem, 5.4vw, 1.32rem); text-wrap: balance; }
+    .example h3 br { display: none; }
+    .example p, .try-app p { font-size: .95rem; margin-top: .7rem; text-wrap: balance; }
+    .example img { max-height: 28rem; }
+    .example-note { margin-top: 1.25rem; }
+    .try-app { padding: 3.25rem 1.1rem 1.5rem; }
+    .try-app p { max-width: 26rem; margin-inline: auto; }
+    .try-app p br { display: none; }
+    .body-home .site-footer-inner { column-gap: 1rem; row-gap: .4rem; }
+}
+
+@media (max-width: 760px) and (max-height: 700px) {
+    .body-home .site-header { padding-block: .75rem; }
+    .hero { margin-top: .6rem; }
+    .hero h1 { font-size: 2.1rem; }
+    .hero-copy p { margin: .85rem 0; }
+    .hero-visual { margin-top: 1.1rem; }
+    .price-tag { top: 5%; }
+}

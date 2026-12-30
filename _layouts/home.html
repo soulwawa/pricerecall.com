@@ -1,16 +1,32 @@
 ---
 layout: default
-body_class: body-home
 ---
-<section class="hero">
-    <div class="hero-inner">
-        <h1 class="hero-title">기저귀·생필품,<br>지난번보다 잘 산 걸까요?</h1>
-        <p class="hero-sub">내가 산 가격을 기록하고,<br>최근가·최저가와 구매처별 단가를 비교하세요.</p>
-        <a href="{{ site.app_store_url }}" class="cta">
-            <svg viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-            App Store에서 받기
-        </a>
-        <p class="hero-note">iPhone · iOS 17 이상<br>앱 설치 후 가입 없이 샘플로 먼저 둘러보세요.</p>
+{% capture download %}
+<a href="{{ site.app_store_url }}" class="cta">
+    <svg viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+    <span>App Store에서 받기</span>
+</a>
+{% endcapture %}
+<section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+        <h1 id="home-title">기저귀 한 장에<br><em>얼마였지?</em></h1>
+        <p>기저귀부터 생수까지, 내가 산 가격을 기록하고<br>구매처별 최근가와 최저가를 비교해요.</p>
+        {{ download }}
+        <small>iPhone · iOS 17 이상 · 가입 없이 샘플 체험</small>
+    </div>
+    <div class="hero-visual">
+        <div class="phone">
+            <img src="{{ '/assets/images/home/product-list.jpg' | relative_url }}" width="368" height="800"
+                 alt="얼마였지? 체험 모드 상품 목록. 기저귀의 최근 단가와 최저 단가는 모두 한 장에 416원이고 기록은 4건입니다." fetchpriority="high">
+        </div>
+        <span class="price-tag" aria-hidden="true">한 장에<strong>416원</strong></span>
+        <img class="basket" src="{{ '/assets/images/home/basket.svg' | relative_url }}" alt="" width="214" height="208">
     </div>
 </section>
 {{ content }}
+<section class="try-app" aria-labelledby="try-app-title">
+    <img src="{{ '/assets/images/home/app-icon.png' | relative_url }}" alt="" width="64" height="64">
+    <h2 id="try-app-title">가입 없이 먼저 둘러보세요</h2>
+    <p>체험 모드에서 입력한 내용은 앱을 닫으면 사라져요.<br> 이메일로 인증하면 내 기록을 저장하고 동기화할 수 있어요.</p>
+    {{ download }}
+</section>
